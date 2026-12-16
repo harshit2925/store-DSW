@@ -2,6 +2,11 @@
 const nextConfig = {
   /* config options here */
   agentRules: false,
+  images: {
+  remotePatterns: [
+    { protocol: "https", hostname: "fakestoreapi.com" },
+  ],
+},
   turbopack: {
     rules: {
       "*.css": {

@@ -1,4 +1,5 @@
 import { getProducts } from "@/services/products";
+import ProductCard from "@/components/ProductCard";
 
 export default async function Home() {
   const products = await getProducts();
@@ -8,7 +9,7 @@ export default async function Home() {
       <h1>Products</h1>
       <ul>
         {products.map((product) => (
-          <li key={product.id}>{product.title}-Rs.{product.price}</li>
+          <li key={product.id}><ProductCard product={product}/></li>
         ))}
       </ul>
     </main>
