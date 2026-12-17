@@ -34,8 +34,9 @@ export default function LoginPage() {
     }
 
     return (
-    <main className="mx-auto w-full max-w-sm p-6">
-      <h1 className="mb-6 text-2xl font-bold">Login</h1>
+    <main className="mx-auto w-full max-w-sm px-6 py-6">
+      <h1 className="text-center text-3xl font-bold tracking-tight">Welcome back</h1>
+      <p className="mb-8 mt-2 text-center text-gray-600">Log in to your account</p>
       <form onSubmit={handleSubmit}>
         <label htmlFor="username" className="block font-medium">Username</label>
         <input

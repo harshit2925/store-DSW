@@ -8,22 +8,34 @@ export default async function ProductPage({params}) {
     const product = await getProductById(id);
 
     return(
-        <main className="p-6">
-             <Link href="/" className="mb-4 inline-block underline">
-             Back to Products
+        <main className="mx-auto w-full max-w-[1440px] px-6 py-10">
+             <Link href="/" className="text-sm text-gray-600 hover:text-black hover:underline">
+             &larr; Back to Products
              </Link>
-            <Image
-            src={product.image}
-            alt={product.title}
-            width={400}
-            height={400}
-            className="mb-6 h-80 w-full max-w-md rounded bg-white object-contain p-6"
-            />
-            <h1 className="text-2xl font-bold">{product.title}</h1>
-            <p>{formatPrice(product.price)}</p>
-            <p>{product.category}</p>
-            <p className="mt-4">{product.description}</p>
-            <p>Rating: {product.rating.rate}/5 ({product.rating.count} reviews)</p>
+
+             <div className="mt-6 grid gap-10 md:grid-cols-2">
+        
+                <div className="rounded-xl bg-gray-100 p-10">
+                    <Image
+                        src={product.image}
+                        alt={product.title}
+                        width={500}
+                        height={500}
+                        className="h-80 w-full object-contain mix-blend-multiply md:h-96"
+                    />
+                    </div>
+                    
+                    <div className="self-center">
+                        <p className="text-xs uppercase tracking-wide text-gray-600">{product.category}</p>
+                        <h1 className="mt-2 text-3xl font-bold tracking-tight">{product.title}</h1>
+                        <p className="mt-3 text-gray-600">
+                            <span aria-hidden="true">★</span>
+                            <span className="sr-only">Rating:</span> {product.rating.rate} ({product.rating.count} reviews)
+                        </p>
+                        <p className="mt-6 text-2xl font-semibold">{formatPrice(product.price)}</p>
+                        <p className="mt-6 leading-relaxed text-gray-700">{product.description}</p>
+                    </div>
+                </div>
         </main>
-    );
+  );
 }
