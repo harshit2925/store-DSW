@@ -35,6 +35,7 @@ export default function ProductList({ products, categories }) {
         </div>
 
         <div>
+
           <label htmlFor="sort" className="mr-2 font-medium">Sort by</label>
           <select
             id="sort"

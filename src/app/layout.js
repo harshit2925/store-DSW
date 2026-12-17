@@ -26,6 +26,9 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <Navbar/>
         {children}
+        <footer className="mt-auto border-t border-gray-200 px-6 py-8 text-center text-sm text-gray-600">
+          DSW Store · Demo built by Harshit Gangar
+        </footer>
       </body>
     </html>
   );
