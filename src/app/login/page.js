@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { login } from "@/services/auth";
+import { saveToken } from "@/utils/token";
 
 export default function LoginPage() {
     const [username, setUsername] = useState("");
@@ -19,7 +20,7 @@ export default function LoginPage() {
 
         try{
             const data = await login(username, password);
-            localStorage.setItem("token", data.token);
+            saveToken(data.token);
             router.push("/");
         } catch(err){
             setError(
